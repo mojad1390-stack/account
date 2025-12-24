@@ -1,0 +1,199 @@
+/* این فایل را به پروژه اضافه کنید و در فایل index.html و app.php لینک دهید:
+   <link href="ui_enhancements.css" rel="stylesheet">
+*/
+
+/* 1. انیمیشن‌های عمومی */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* اعمال انیمیشن به صفحات */
+.page:not(.hidden) {
+    animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* اعمال انیمیشن به مودال‌ها */
+.modal-backdrop:not(.hidden) {
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal-backdrop:not(.hidden) .modal-content {
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 2. بهبود دکمه‌ها */
+.btn-primary, .btn-secondary, .btn-danger {
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary:active, .btn-secondary:active, .btn-danger:active {
+    transform: scale(0.98);
+}
+
+/* افکت موج (Ripple) ساده با سایه */
+.btn-primary:hover {
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2); /* slate-800 shadow */
+    transform: translateY(-1px);
+}
+
+/* 3. بهبود جداول */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+thead th {
+    background-color: #f8fafc; /* slate-50 */
+    border-bottom: 2px solid #e2e8f0; /* slate-200 */
+    color: #475569; /* slate-600 */
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background-color: #f1f5f9; /* slate-100 */
+}
+
+/* 4. استایل‌های مدرن برای فرم‌ها */
+.form-input, select.form-input {
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+    border-color: #3b82f6; /* blue-500 */
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* 5. لودینگ زیباتر */
+.spinner {
+    border-color: rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+}
+
+/* 6. اسکرول بار نرم */
+html {
+    scroll-behavior: smooth;
+}
+
+/* استایل‌های Action Sheet برای منوی پایینی */
+
+.action-sheet-backdrop {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    background-color: rgba(15, 23, 42, 0.4); /* استفاده از رنگ slate-900 با شفافیت */
+}
+
+.action-sheet {
+    /* اطمینان از نمایش صحیح در دامنه‌های مختلف گوشی‌ها */
+    max-height: 85vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    box-shadow: 0 -20px 25px -5px rgba(0, 0, 0, 0.1), 0 -8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+.action-sheet::-webkit-scrollbar {
+    display: none;
+}
+
+/* استایل دستگیره بالای منو برای حس درگ کردن */
+.action-sheet .drag-handle {
+    width: 48px;
+    height: 5px;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    margin: 0 auto 1.5rem auto;
+    transition: background-color 0.3s;
+}
+
+.action-sheet:hover .drag-handle {
+    background-color: #cbd5e1;
+}
+
+/* استایل آیتم‌های منو */
+.sheet-item {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+.sheet-item:active {
+    transform: scale(0.96);
+    background-color: #f8fafc;
+}
+
+/* انیمیشن آیکون‌ها هنگام هاور یا کلیک */
+.sheet-item i {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sheet-item:hover i {
+    transform: scale(1.2) rotate(-5deg);
+}
+
+/* استایل کانتینر آیکون‌ها برای عمق بخشیدن */
+.sheet-item .icon-wrapper {
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.sheet-item:hover .icon-wrapper {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* بهینه‌سازی دکمه سه‌نقطه در جدول برای دسکتاپ */
+.more-actions-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.more-actions-btn:hover {
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+.more-actions-btn:active {
+    transform: scale(0.9);
+}
+
+.more-actions-btn:focus {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+/* انیمیشن‌های ورود و خروج نرم */
+@keyframes actionSheetSlideIn {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.action-sheet-active .action-sheet {
+    animation: actionSheetSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* استایل جداکننده (Divider) داخل منو */
+.sheet-divider {
+    height: 1px;
+    background: linear-gradient(to left, transparent, #e2e8f0, transparent);
+    margin: 0.5rem 0;
+}

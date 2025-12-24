@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود به حسابداری دارلین</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <style>
+        /* Specific styles for login page */
+        html, body { height: 100%; }
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1f5f9; /* bg-slate-100 */
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <div class="w-full max-w-md p-8 space-y-6 bg-white rounded-2xl shadow-xl">
+        <div class="text-center">
+            <h1 class="text-3xl font-bold text-slate-900">حسابداری دارلین</h1>
+            <p class="text-slate-500 mt-2">برای ادامه وارد حساب کاربری خود شوید</p>
+        </div>
+        
+        <form id="login-form" class="space-y-6">
+            <div>
+                <label for="username" class="block text-sm font-medium text-slate-700 mb-1">نام کاربری</label>
+                <input type="text" id="username" name="username" required 
+                       class="w-full border-slate-300 rounded-lg shadow-sm focus:border-slate-500 focus:ring-slate-500"
+                       value="">
+            </div>
+            
+            <div>
+                <label for="password" class="block text-sm font-medium text-slate-700 mb-1">رمز عبور</label>
+                <input type="password" id="password" name="password" required 
+                       class="w-full border-slate-300 rounded-lg shadow-sm focus:border-slate-500 focus:ring-slate-500"
+                       value="">
+            </div>
+
+            <div id="login-error" class="text-red-600 text-sm text-center hidden"></div>
+
+            <div>
+                <button id="login-btn" type="submit" 
+                        class="w-full flex justify-center items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500">
+                    <span id="login-btn-text">ورود به سیستم</span>
+                    <div id="login-spinner" class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin hidden"></div>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
