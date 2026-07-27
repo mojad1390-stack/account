@@ -1,0 +1,7 @@
+# بسته‌های تولیدشده
+product-wizard.zip
+*.zip
+
+# سیستم‌عامل
+.DS_Store
+Thumbs.db

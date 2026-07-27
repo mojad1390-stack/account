@@ -1,0 +1,424 @@
+/**
+ * Product Wizard — استایل ویزارد گام‌به‌گام
+ * @package ProductWizard
+ */
+
+.pw-wizard {
+	display: grid;
+	grid-template-columns: 280px 1fr;
+	gap: 22px;
+	align-items: start;
+}
+
+/* ---------- ستون مراحل ---------- */
+.pw-steps {
+	background: var(--pw-surface);
+	border: 1px solid var(--pw-border);
+	border-radius: var(--pw-radius-lg);
+	padding: 20px 18px;
+	position: sticky;
+	top: calc(var(--pw-topbar-h) + 22px);
+	box-shadow: var(--pw-shadow-xs);
+}
+
+.pw-steps__head { margin-bottom: 16px; }
+.pw-steps__head h3 { font-size: 14.5px; }
+.pw-steps__head p { font-size: 12px; color: var(--pw-text-muted); }
+
+/* نوار پیشرفت */
+.pw-progress {
+	height: 7px;
+	background: var(--pw-surface-2);
+	border-radius: 999px;
+	overflow: hidden;
+	margin: 12px 0 18px;
+	position: relative;
+}
+.pw-progress__bar {
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--pw-primary), var(--pw-primary-dark));
+	width: 0;
+	transition: width .45s var(--pw-ease);
+	position: relative;
+}
+.pw-progress__bar::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .4), transparent);
+	animation: pw-progress-shine 1.8s infinite;
+}
+@keyframes pw-progress-shine { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+.pw-progress-label {
+	display: flex;
+	justify-content: space-between;
+	font-size: 11.5px;
+	color: var(--pw-text-muted);
+	margin-bottom: 4px;
+	font-weight: 500;
+}
+
+/* لیست مراحل */
+.pw-step-list { display: flex; flex-direction: column; gap: 2px; }
+
+.pw-step {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 11px 12px;
+	border-radius: var(--pw-radius-sm);
+	cursor: pointer;
+	transition: all .22s var(--pw-ease);
+	position: relative;
+	border: 0;
+	background: transparent;
+	width: 100%;
+	text-align: start;
+	font-family: inherit;
+	color: var(--pw-text-muted);
+}
+
+.pw-step:not(.is-active):not(.is-done):hover { background: var(--pw-surface-2); }
+
+.pw-step__num {
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font-size: 12.5px;
+	font-weight: 700;
+	background: var(--pw-surface-2);
+	color: var(--pw-text-soft);
+	border: 2px solid transparent;
+	transition: all .25s var(--pw-ease);
+	flex-shrink: 0;
+}
+
+.pw-step__body { min-width: 0; flex: 1; }
+.pw-step__title { font-size: 13.5px; font-weight: 500; display: block; line-height: 1.5; }
+.pw-step__desc { font-size: 11px; color: var(--pw-text-soft); display: block; line-height: 1.5; }
+
+/* اتصال بین مراحل */
+.pw-step::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: 26px;
+	top: 41px;
+	width: 2px;
+	height: calc(100% - 30px);
+	background: var(--pw-border);
+	transition: background .3s;
+}
+.pw-step:last-child::before { display: none; }
+
+.pw-step.is-active {
+	background: linear-gradient(135deg, rgba(var(--pw-primary-rgb), .12), rgba(var(--pw-primary-rgb), .03));
+	color: var(--pw-primary);
+}
+.pw-step.is-active .pw-step__num {
+	background: linear-gradient(135deg, var(--pw-primary), var(--pw-primary-dark));
+	color: #fff;
+	box-shadow: 0 0 0 4px rgba(var(--pw-primary-rgb), .18);
+	transform: scale(1.06);
+}
+.pw-step.is-active .pw-step__title { font-weight: 700; }
+
+.pw-step.is-done { color: var(--pw-text); }
+.pw-step.is-done .pw-step__num { background: var(--pw-success); color: #fff; }
+.pw-step.is-done::before { background: var(--pw-success); }
+.pw-step.is-done .pw-step__num-text { display: none; }
+.pw-step:not(.is-done) .pw-step__num-check { display: none; }
+
+.pw-step.is-error .pw-step__num { background: var(--pw-danger); color: #fff; }
+.pw-step.is-locked { opacity: .5; cursor: not-allowed; }
+
+/* ---------- پنل محتوا ---------- */
+.pw-wizard__panel {
+	background: var(--pw-surface);
+	border: 1px solid var(--pw-border);
+	border-radius: var(--pw-radius-lg);
+	box-shadow: var(--pw-shadow-xs);
+	min-height: 460px;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.pw-panel__head {
+	padding: 22px 26px 0;
+}
+.pw-panel__head h2 { font-size: 19px; }
+.pw-panel__head p { color: var(--pw-text-muted); font-size: 13px; margin-top: 4px; }
+.pw-panel__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--pw-primary-light);
+	color: var(--pw-primary);
+	font-size: 11.5px;
+	font-weight: 600;
+	margin-bottom: 10px;
+}
+
+.pw-panel__body { padding: 22px 26px; flex: 1; }
+
+/* پنل مرحله */
+.pw-step-panel { display: none; animation: pw-step-in .3s var(--pw-ease); }
+.pw-step-panel.is-active { display: block; }
+@keyframes pw-step-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* فوتر ناوبری */
+.pw-wizard__foot {
+	padding: 16px 26px;
+	border-top: 1px solid var(--pw-border);
+	background: var(--pw-surface-2);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+}
+.pw-wizard__foot .pw-spacer { flex: 1; }
+
+.pw-autosave-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11.5px;
+	color: var(--pw-text-soft);
+	transition: opacity .3s;
+}
+.pw-autosave-badge.is-hidden { opacity: 0; }
+
+/* بخش‌های داخل فرم */
+.pw-section { margin-bottom: 26px; }
+.pw-section:last-child { margin-bottom: 0; }
+.pw-section__title {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	font-size: 14px;
+	font-weight: 700;
+	margin-bottom: 14px;
+	padding-bottom: 10px;
+	border-bottom: 1px dashed var(--pw-border);
+}
+.pw-section__title svg { color: var(--pw-primary); }
+
+/* ---------- پیش‌نمایش زنده ---------- */
+.pw-preview {
+	border: 1px solid var(--pw-border);
+	border-radius: var(--pw-radius);
+	overflow: hidden;
+	background: var(--pw-surface);
+}
+.pw-preview__img {
+	width: 100%;
+	aspect-ratio: 16/10;
+	object-fit: cover;
+	background: var(--pw-surface-2);
+	display: block;
+}
+.pw-preview__placeholder {
+	width: 100%;
+	aspect-ratio: 16/10;
+	display: grid;
+	place-items: center;
+	background: var(--pw-surface-2);
+	color: var(--pw-text-soft);
+}
+.pw-preview__body { padding: 15px; }
+.pw-preview__title { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+.pw-preview__price { color: var(--pw-primary); font-weight: 700; font-size: 15px; }
+.pw-preview__price del { color: var(--pw-text-soft); font-weight: 400; font-size: 13px; margin-inline-start: 7px; }
+.pw-preview__excerpt { font-size: 12.5px; color: var(--pw-text-muted); line-height: 1.8; margin-top: 6px; }
+
+/* ---------- بازبینی نهایی ---------- */
+.pw-review { display: grid; gap: 14px; }
+
+.pw-review__item {
+	display: flex;
+	gap: 14px;
+	padding: 15px 17px;
+	border: 1px solid var(--pw-border);
+	border-radius: var(--pw-radius);
+	background: var(--pw-surface-2);
+	align-items: flex-start;
+}
+.pw-review__icon {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	display: grid;
+	place-items: center;
+	background: var(--pw-surface);
+	color: var(--pw-primary);
+	flex-shrink: 0;
+	border: 1px solid var(--pw-border);
+}
+.pw-review__label { font-size: 11.5px; color: var(--pw-text-muted); font-weight: 500; }
+.pw-review__value { font-size: 13.5px; font-weight: 500; word-break: break-word; }
+.pw-review__edit {
+	margin-inline-start: auto;
+	background: none;
+	border: 0;
+	color: var(--pw-primary);
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 12px;
+	padding: 4px 8px;
+	border-radius: 6px;
+	flex-shrink: 0;
+}
+.pw-review__edit:hover { background: var(--pw-primary-light); }
+
+/* موفقیت */
+.pw-success-screen { text-align: center; padding: 40px 20px; }
+.pw-success-screen__icon {
+	width: 92px;
+	height: 92px;
+	margin: 0 auto 22px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	background: var(--pw-success-bg);
+	color: var(--pw-success);
+	animation: pw-pop .5s var(--pw-ease);
+}
+@keyframes pw-pop {
+	0% { transform: scale(0); opacity: 0; }
+	60% { transform: scale(1.12); }
+	100% { transform: scale(1); opacity: 1; }
+}
+.pw-success-screen h2 { font-size: 22px; margin-bottom: 8px; }
+.pw-success-screen p { color: var(--pw-text-muted); margin-bottom: 26px; }
+.pw-success-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- ویژگی‌های محصول ---------- */
+.pw-attr-row {
+	border: 1px solid var(--pw-border);
+	border-radius: var(--pw-radius);
+	padding: 15px;
+	margin-bottom: 11px;
+	background: var(--pw-surface-2);
+	transition: border-color .2s;
+}
+.pw-attr-row:hover { border-color: var(--pw-primary); }
+.pw-attr-row__head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+.pw-attr-row__name { font-weight: 600; font-size: 13.5px; flex: 1; }
+.pw-attr-row__opts { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 11px; }
+
+/* کارت ماژول در داشبورد */
+.pw-module-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 16px;
+}
+
+.pw-module-card {
+	background: var(--pw-surface);
+	border: 1px solid var(--pw-border);
+	border-radius: var(--pw-radius-lg);
+	padding: 22px;
+	display: block;
+	color: inherit;
+	transition: all .25s var(--pw-ease);
+	position: relative;
+	overflow: hidden;
+}
+.pw-module-card::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: 0;
+	top: 0;
+	height: 3px;
+	width: 100%;
+	background: var(--pw-item-color, var(--pw-primary));
+	transform: scaleX(0);
+	transform-origin: inline-start;
+	transition: transform .3s var(--pw-ease);
+}
+.pw-module-card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--pw-shadow);
+	border-color: var(--pw-item-color, var(--pw-primary));
+	color: inherit;
+}
+.pw-module-card:hover::before { transform: scaleX(1); }
+
+.pw-module-card__icon {
+	width: 50px;
+	height: 50px;
+	border-radius: 15px;
+	display: grid;
+	place-items: center;
+	background: color-mix(in srgb, var(--pw-item-color, var(--pw-primary)) 14%, transparent);
+	color: var(--pw-item-color, var(--pw-primary));
+	margin-bottom: 14px;
+	transition: all .25s var(--pw-ease);
+}
+.pw-module-card:hover .pw-module-card__icon {
+	background: var(--pw-item-color, var(--pw-primary));
+	color: #fff;
+	transform: scale(1.06) rotate(-4deg);
+}
+.pw-module-card__title { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+.pw-module-card__desc { font-size: 12.5px; color: var(--pw-text-muted); line-height: 1.8; }
+
+/* اکشن سریع */
+.pw-quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+
+.pw-quick-action {
+	display: flex;
+	align-items: center;
+	gap: 13px;
+	padding: 17px 19px;
+	border-radius: var(--pw-radius);
+	background: linear-gradient(135deg, var(--pw-item-color, var(--pw-primary)), color-mix(in srgb, var(--pw-item-color, var(--pw-primary)) 72%, #000));
+	color: #fff;
+	transition: all .25s var(--pw-ease);
+	box-shadow: 0 5px 18px color-mix(in srgb, var(--pw-item-color, var(--pw-primary)) 32%, transparent);
+}
+.pw-quick-action:hover { transform: translateY(-3px); color: #fff; box-shadow: 0 10px 28px color-mix(in srgb, var(--pw-item-color, var(--pw-primary)) 42%, transparent); }
+.pw-quick-action__icon {
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, .2);
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+}
+.pw-quick-action__title { font-weight: 700; font-size: 14px; }
+.pw-quick-action__desc { font-size: 11.5px; opacity: .88; }
+
+/* ---------- واکنش‌گرا ---------- */
+@media (max-width: 980px) {
+	.pw-wizard { grid-template-columns: 1fr; }
+	.pw-steps { position: static; }
+	.pw-step-list { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 6px; }
+	.pw-step { flex-direction: column; text-align: center; min-width: 110px; gap: 7px; padding: 12px 8px; }
+	.pw-step::before { display: none; }
+	.pw-step__desc { display: none; }
+	.pw-step__title { font-size: 11.5px; }
+}
+
+@media (max-width: 640px) {
+	.pw-panel__head { padding: 16px 16px 0; }
+	.pw-panel__body { padding: 16px; }
+	.pw-wizard__foot { padding: 12px 16px; }
+	.pw-wizard__foot .pw-btn { flex: 1; justify-content: center; }
+	.pw-steps { padding: 14px; }
+}
